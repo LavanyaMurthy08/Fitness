@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORM — Your Body, Your Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">F<span>O</span>RM</div>
+  <div class="tagline">Personalised fitness planning</div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-label">Free · No account needed</div>
+  <h1>Your body.<br><em>Your plan.</em></h1>
+  <p class="hero-sub">Enter a few details about yourself and get a complete, personalised weekly workout plan tailored to your exact goals — in seconds.</p>
+</section>
+
+<!-- ── FORM ── -->
+<div class="form-wrap">
+  <div class="form-grid">
+
+    <!-- Card 1: About You -->
+    <div class="form-card">
+      <div class="card-number">01</div>
+      <div class="card-label">Step 1</div>
+      <div class="card-title">About you</div>
+
+      <div class="field">
+        <label>Your name</label>
+        <input type="text" id="name" placeholder="e.g. Lavanya" />
+      </div>
+
+      <div class="field">
+        <label>Age</label>
+        <input type="number" id="age" placeholder="22" min="14" max="80" />
+      </div>
+
+      <div class="field">
+        <label>Biological sex</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" onclick="setToggle(this, 'sex', 'female')">Female</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'sex', 'male')">Male</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Activity level</label>
+        <select id="activity">
+          <option value="sedentary">Sedentary (desk job, little movement)</option>
+          <option value="light">Lightly active (walks, some exercise)</option>
+          <option value="moderate" selected>Moderately active (3–4x/week)</option>
+          <option value="very">Very active (6–7x/week)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Card 2: Body Stats -->
+    <div class="form-card">
+      <div class="card-number">02</div>
+      <div class="card-label">Step 2</div>
+      <div class="card-title">Body stats</div>
+
+      <div class="field">
+        <label>Height</label>
+        <div class="unit-toggle">
+          <button class="active" onclick="setUnit(this, 'height', 'cm')">cm</button>
+          <button onclick="setUnit(this, 'height', 'ft')">ft / in</button>
+        </div>
+        <div id="height-cm">
+          <div class="slider-value"><span id="h-val">163</span><span class="slider-unit">cm</span></div>
+          <input type="range" id="height" min="140" max="210" value="163"
+            oninput="document.getElementById('h-val').textContent=this.value">
+          <div class="slider-labels"><span>140cm</span><span>210cm</span></div>
+        </div>
+        <div id="height-ft" style="display:none">
+          <div class="field-row">
+            <div>
+              <label>Feet</label>
+              <input type="number" id="h-feet" value="5" min="4" max="7"/>
+            </div>
+            <div>
+              <label>Inches</label>
+              <input type="number" id="h-inches" value="4" min="0" max="11"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Current weight (kg)</label>
+        <div class="slider-value"><span id="cw-val">68</span><span class="slider-unit">kg</span></div>
+        <input type="range" id="current-weight" min="35" max="150" value="68"
+          oninput="document.getElementById('cw-val').textContent=this.value">
+        <div class="slider-labels"><span>35kg</span><span>150kg</span></div>
+      </div>
+
+      <div class="field">
+        <label>Goal weight (kg)</label>
+        <div class="slider-value"><span id="gw-val">58</span><span class="slider-unit">kg</span></div>
+        <input type="range" id="goal-weight" min="35" max="150" value="58"
+          oninput="document.getElementById('gw-val').textContent=this.value">
+        <div class="slider-labels"><span>35kg</span><span>150kg</span></div>
+      </div>
+    </div>
+
+    <!-- Card 3: Goal & Focus -->
+    <div class="form-card">
+      <div class="card-number">03</div>
+      <div class="card-label">Step 3</div>
+      <div class="card-title">Your goal</div>
+
+      <div class="field">
+        <label>Primary goal</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" onclick="setToggle(this, 'goal', 'fat_loss')">Fat Loss</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'goal', 'lean_muscle')">Lean Muscle</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'goal', 'recomposition')">Recomposition</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'goal', 'strength')">Strength</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Focus area</label>
+        <div class="check-grid">
+          <label class="check-item">
+            <input type="checkbox" name="focus" value="lower_body" checked>
+            <div class="check-box"></div>
+            <span>Lower body</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="focus" value="glutes" checked>
+            <div class="check-box"></div>
+            <span>Glutes</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="focus" value="core">
+            <div class="check-box"></div>
+            <span>Core & abs</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="focus" value="upper_body">
+            <div class="check-box"></div>
+            <span>Upper body</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="focus" value="arms">
+            <div class="check-box"></div>
+            <span>Arms</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="focus" value="back">
+            <div class="check-box"></div>
+            <span>Back</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Days per week at gym</label>
+        <div class="toggle-group">
+          <button class="toggle-btn" onclick="setToggle(this, 'days', '3')">3</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'days', '4')">4</button>
+          <button class="toggle-btn active" onclick="setToggle(this, 'days', '5')">5</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'days', '6')">6</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: Preferences -->
+    <div class="form-card">
+      <div class="card-number">04</div>
+      <div class="card-label">Step 4</div>
+      <div class="card-title">Preferences</div>
+
+      <div class="field">
+        <label>Experience level</label>
+        <div class="toggle-group">
+          <button class="toggle-btn" onclick="setToggle(this, 'level', 'beginner')">Beginner</button>
+          <button class="toggle-btn active" onclick="setToggle(this, 'level', 'intermediate')">Intermediate</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'level', 'advanced')">Advanced</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Health notes (optional)</label>
+        <input type="text" id="health-notes" placeholder="Knee pain, back issues, etc." />
+      </div>
+
+      <div class="field">
+        <label>Session length</label>
+        <div class="toggle-group">
+          <button class="toggle-btn" onclick="setToggle(this, 'duration', '30')">30 min</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'duration', '45')">45 min</button>
+          <button class="toggle-btn active" onclick="setToggle(this, 'duration', '60')">60 min</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'duration', '90')">90 min</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Preferred cardio</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" onclick="setToggle(this, 'cardio', 'incline_walk')">Incline Walk</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'cardio', 'cycling')">Cycling</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'cardio', 'running')">Running</button>
+          <button class="toggle-btn" onclick="setToggle(this, 'cardio', 'hiit')">HIIT</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generate -->
+    <div class="generate-wrap">
+      <button class="btn-generate" id="gen-btn" onclick="generatePlan()">
+        <span>Build my plan</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+  </div><!-- /form-grid -->
+</div><!-- /form-wrap -->
+
+<!-- ── LOADER ── -->
+<div class="loader" id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">Building your plan</div>
+</div>
+
+<!-- ── RESULTS ── -->
+<div id="results">
+  <div class="results-header">
+    <div class="hero-label">Your personalised plan</div>
+    <div class="results-name" id="res-headline"></div>
+    <p id="res-subline" style="font-size:15px; color:var(--muted); line-height:1.7; max-width:600px; margin-top:12px;"></p>
+  </div>
+
+  <div class="stats-strip" id="stats-strip"></div>
+  <div style="margin-bottom:40px" id="bmi-section"></div>
+  <div id="journey-section" style="margin-bottom:40px"></div>
+
+  <div class="section-title">Weekly <em>schedule</em></div>
+  <div class="week-grid" id="week-grid"></div>
+
+  <div class="section-title" style="margin-top:8px">Full <em>exercise list</em></div>
+  <table class="exercise-table" id="ex-table">
+    <thead>
+      <tr>
+        <th>Exercise</th>
+        <th>Day</th>
+        <th>Sets × Reps</th>
+        <th>Focus</th>
+        <th>Rest</th>
+      </tr>
+    </thead>
+    <tbody id="ex-body"></tbody>
+  </table>
+
+  <div class="section-title">Nutrition <em>snapshot</em></div>
+  <div class="nutrition-grid" id="nutri-grid"></div>
+
+  <div class="section-title">Key <em>reminders</em></div>
+  <div class="tips-grid" id="tips-grid"></div>
+
+  <div class="suggest-box" id="suggest-box"></div>
+
+  <div class="action-row">
+    <button class="btn-outline" onclick="window.print()">🖨 Print plan</button>
+    <button class="btn-solid" onclick="scrollToForm()">↑ Rebuild plan</button>
+  </div>
+</div>
+
+<!-- JS files loaded at bottom so DOM is ready -->
+<script src="app.js"></script>
+
+</body>
+</html>
